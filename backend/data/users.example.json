@@ -1,0 +1,8 @@
+﻿[
+  {
+    "username": "admin",
+    "password": "CHANGE_ME_ON_FIRST_SETUP",
+    "role": "admin",
+    "displayName": "Administrator"
+  }
+]

@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[dir='rtl'] body {
+  font-family: 'Cairo', 'Noto Naskh Arabic', 'Segoe UI', sans-serif;
+}
+
+html[dir='ltr'] body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+  @apply bg-ink-50 text-ink-900 transition-colors;
+  min-height: 100vh;
+}
+
+html.dark body {
+  @apply bg-ink-950 text-ink-100;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Utility: subtle card surface */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-ink-200 bg-white shadow-card transition-colors;
+  }
+
+  html.dark .card {
+    @apply border-ink-800 bg-ink-900 shadow-cardDark;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-sky-600 text-white hover:bg-sky-700 focus:ring-2 focus:ring-sky-300 focus:outline-none;
+  }
+  .btn-secondary {
+    @apply btn border border-ink-200 bg-white text-ink-800 hover:bg-ink-50 focus:ring-2 focus:ring-sky-300 focus:outline-none;
+  }
+  html.dark .btn-secondary {
+    @apply border-ink-700 bg-ink-800 text-ink-100 hover:bg-ink-700;
+  }
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-ink-100;
+  }
+  html.dark .btn-ghost {
+    @apply text-ink-200 hover:bg-ink-800;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200;
+  }
+  html.dark .input {
+    @apply border-ink-700 bg-ink-900 text-ink-100 placeholder:text-ink-500 focus:border-sky-400 focus:ring-sky-900;
+  }
+
+  .label {
+    @apply mb-1 block text-xs font-medium text-ink-600;
+  }
+  html.dark .label {
+    @apply text-ink-400;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-sky-800;
+  }
+  html.dark .chip {
+    @apply bg-sky-900/40 text-sky-200;
+  }
+}
+
+/* Tabular numerals on arabic-indic + western digits alike in tables */
+.tabnum {
+  font-variant-numeric: tabular-nums;
+}

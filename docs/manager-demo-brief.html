@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Traffic fines system — demo overview</title>
+  <style>
+    @page { size: A4; margin: 16mm 18mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #222;
+    }
+    .page { page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    h1 {
+      font-size: 16pt;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .meta {
+      font-size: 10pt;
+      color: #555;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      margin: 14px 0 6px;
+    }
+    p { margin-bottom: 10px; }
+    ul, ol { margin: 0 0 10px 20px; }
+    li { margin-bottom: 5px; }
+    .note {
+      border-left: 3px solid #666;
+      padding-left: 12px;
+      margin: 12px 0;
+      color: #333;
+    }
+    footer {
+      margin-top: 20px;
+      font-size: 9pt;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="page">
+    <h1>Traffic fines system — demo overview</h1>
+    <p class="meta">Nineveh Traffic Directorate · demo version</p>
+
+    <p>
+      Hi — short overview of the traffic fines app I’ve been building for the Nineveh Traffic Directorate demo.
+      This is so you know how it works, what it can do today, and what we’d need if they want a real launch later.
+      Sign-off from the <strong>traffic police side</strong> would be their manager’s call, not yours.
+    </p>
+
+    <h2>What the app is for</h2>
+    <p>
+      Today, sector teams write daily violation totals on paper, then someone re-types everything into the directorate’s
+      official Excel file. That’s slow and easy to get wrong.
+    </p>
+    <p>
+      This application is a <strong>demo</strong> meant to speed that up. Staff pick their sector, enter data from the
+      daily sheet (by photo or by hand), review it on screen, then save — and the numbers go into the
+      <strong>same Excel template</strong> you already use, with formulas and summary sheets untouched.
+    </p>
+    <p>
+      It matches the official workbook: all <strong>11 sectors</strong> and <strong>59 violation types</strong>.
+      The interface defaults to Arabic; English is available if someone switches language.
+    </p>
+
+    <h2>Main parts of the application</h2>
+    <ul>
+      <li><strong>Login</strong> — each person signs in with their own account. The demo ships with a test admin login; that would be replaced before real use.</li>
+      <li><strong>Dashboard</strong> — live totals: violations, amounts in IQD, impounds, and a breakdown by sector. Useful for supervisors who want the big picture without opening Excel.</li>
+      <li><strong>Upload</strong> — select the sector and attach a photo of the paper form. The app can try to read numbers from the image (OCR). It helps, but handwriting is hit-or-miss, so the next screen is required.</li>
+      <li><strong>Review &amp; verify</strong> — all 59 rows in one place. Staff correct mistakes before anything is saved. Nothing is written to Excel until this step is done.</li>
+      <li><strong>Download Excel</strong> — from the top bar, export the updated official file in the usual format.</li>
+    </ul>
+    <p>
+      There are also pages for sector overview, user management (admins only), and in-app help for operators.
+    </p>
+
+    <h2>Who would use it</h2>
+    <p>
+      Three account types: <strong>admin</strong> (users and full access),
+      <strong>operator</strong> (upload and daily entry),
+      and <strong>viewer</strong> (dashboard only — no editing, suited for managers).
+    </p>
+
+    <footer>1 / 2</footer>
+  </section>
+
+  <section class="page">
+    <h1>How staff would use it day to day</h1>
+    <p class="meta">Typical workflow</p>
+
+    <p>
+      In normal use, the process would look like this:
+    </p>
+    <ol>
+      <li>Sign in.</li>
+      <li>Open Upload and choose the sector (Al-Aysar, Tal Afar, etc.).</li>
+      <li>Add a photo of the daily sheet, or enter the numbers manually without OCR.</li>
+      <li>On Review, check each row and fix errors (yellow cells are low-confidence reads from the photo).</li>
+      <li>Save, then download the Excel file when needed for printing or handoff.</li>
+    </ol>
+
+    <p>
+      Operators do steps 2–4 each day per sector; supervisors at the directorate mostly use the dashboard and the exported file.
+    </p>
+
+    <h2>OCR in the demo vs. what I’m planning next</h2>
+    <p>
+      The demo uses <strong>Tesseract</strong> (free, runs locally). On handwritten Arabic numbers it’s only okay —
+      that’s why the review screen is mandatory and staff can always type everything by hand.
+    </p>
+    <p>
+      For a real launch I’m <strong>not</strong> looking at training our own model. I’m leaning toward a
+      <strong>paid cloud OCR/vision API</strong> that already handles Arabic text and numbers well — e.g. services
+      built on <strong>GPT or Gemini</strong> — wired in behind the same review step so nothing saves without a person checking.
+      That would mean API cost per sheet, internet at the office, and a data/privacy review with the client,
+      but likely much better accuracy on their actual forms than Tesseract.
+    </p>
+    <p>
+      <strong>Still a demo today:</strong> it runs on a local machine only — enough to show the workflow and Excel side, not a live deployment.
+    </p>
+
+    <h2>What a real launch would need</h2>
+    <p>
+      If traffic leadership approves going forward, we’d roughly need: proper hosting and backups, real accounts and security,
+      a chosen OCR provider and budget for API usage, agreement with the directorate on handling photos of official forms,
+      and operator training — probably starting with one or two sectors as a pilot.
+    </p>
+
+    <h2>Note for you (my manager)</h2>
+    <p>
+      I’m sharing this so you understand <strong>what the app does</strong>, <strong>what’s in the demo today</strong>,
+      and <strong>what we’d need on our side later</strong> if the client wants to proceed.
+      <strong>Approval to use it inside the traffic directorate</strong> would come from the
+      <strong>manager of the traffic police</strong>, not from you — your part is knowing the project and whether we
+      put more time and budget into it (hosting, paid OCR, etc.).
+    </p>
+    <p>
+      Happy to walk through any part of it if useful.
+    </p>
+
+    <footer>2 / 2</footer>
+  </section>
+
+</body>
+</html>

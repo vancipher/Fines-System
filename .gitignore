@@ -1,0 +1,25 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Env / runtime files
+.env
+backend/.env
+
+# Generated runtime data
+backend/data/uploads/*
+backend/data/exports/*
+backend/data/master.xlsx
+backend/data/users.json
+
+# Keep directories
+!backend/data/uploads/.gitkeep
+!backend/data/exports/.gitkeep
+
+# Do not commit real directorate assets
+graphify-out/
+Assets/photo_*.jpg
+Assets/*.jpeg
+Assets/موقف*.xlsx
+!Assets/demo-traffic-registry.xlsx

@@ -1,0 +1,169 @@
+{
+  "app": {
+    "title": "Traffic Fines Management System",
+    "subtitle": "Demo traffic fines (Nineveh)",
+    "brand": "Demo"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "upload": "Upload image",
+    "review": "Review & verify",
+    "sectors": "Sectors",
+    "admin": "User management",
+    "help": "Help & guide",
+    "logout": "Sign out",
+    "downloadExcel": "Download Excel",
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light mode",
+    "dark": "Dark mode"
+  },
+  "auth": {
+    "login": "Sign in",
+    "loginTitle": "Sign in to the system",
+    "loginSubtitle": "Please enter your credentials to continue",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "invalidCredentials": "Invalid username or password",
+    "welcome": "Welcome, {{name}}",
+    "roles": {
+      "admin": "Administrator",
+      "operator": "Operator",
+      "viewer": "Viewer"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Summary of all violations and fines across every sector",
+    "totalViolations": "Total violations",
+    "totalAmount": "Total fine amount",
+    "impoundVehicles": "Vehicle impounds",
+    "impoundBikes": "Motorcycle impounds",
+    "perSector": "Totals by sector",
+    "topViolations": "Top violations by fine amount",
+    "violation": "Violation",
+    "count": "Count",
+    "amount": "Amount",
+    "iqd": "IQD",
+    "noData": "No data recorded yet. Upload sector data to see the summary.",
+    "refresh": "Refresh"
+  },
+  "upload": {
+    "title": "Upload a sector image",
+    "subtitle": "Pick the sector and upload the daily sheet image. The system will produce a draft for your review.",
+    "selectSector": "Select sector",
+    "date": "Sheet date",
+    "pickImage": "Choose an image",
+    "dropHere": "Drop the image here or click to choose",
+    "supported": "Supported formats: JPG, PNG, WEBP — up to 12 MB",
+    "uploading": "Uploading...",
+    "processing": "Analyzing image (OCR)...",
+    "skipOcr": "Enter values manually (no image)",
+    "continue": "Continue to review",
+    "missingSector": "Please choose a sector first",
+    "missingImage": "Please choose an image or continue with manual entry",
+    "reviewBanner": "Reminder: the system is assistive only. You must review every number before saving."
+  },
+  "review": {
+    "title": "Review & verify data",
+    "subtitle": "Review values, then save to the demo workbook.",
+    "sector": "Sector",
+    "date": "Date",
+    "index": "#",
+    "name": "Violation type",
+    "count": "Count",
+    "amount": "Fine amount",
+    "search": "Search a violation",
+    "impoundVehicles": "Vehicle impounds",
+    "impoundBikes": "Motorcycle impounds",
+    "totals": "Computed totals",
+    "totalCount": "Total count",
+    "totalAmount": "Total amount",
+    "save": "Save to demo workbook",
+    "saving": "Saving...",
+    "saved": "Data saved successfully.",
+    "aux": {
+      "title": "Additional data (optional)",
+      "intersections": "Intersections",
+      "total": "Total intersections",
+      "withoutSignals": "Intersections without signals",
+      "healthySignals": "Healthy signals",
+      "brokenSignals": "Broken signals",
+      "totalSignals": "Total signals",
+      "accidents": "Accidents",
+      "hitRun": "Hit & run",
+      "trafficAccident": "Traffic accidents",
+      "civilianDeath": "Civilian fatalities",
+      "militaryDeath": "Military fatalities",
+      "civilianInjury": "Civilian injuries",
+      "militaryInjury": "Military injuries",
+      "impoundsExtra": "Other actions",
+      "vehicleDestruction": "Vehicle destruction",
+      "bikeDestruction": "Motorcycle destruction",
+      "assaultOnOfficer": "Assault on officer"
+    },
+    "backToUpload": "Back to upload",
+    "lowConfidenceHint": "Low-confidence OCR values are highlighted in yellow — please double-check them."
+  },
+  "admin": {
+    "title": "User management",
+    "subtitle": "Add, edit, and remove users and their roles.",
+    "addUser": "Add user",
+    "username": "Username",
+    "password": "Password",
+    "fullNameAr": "Full name (Arabic)",
+    "fullNameEn": "Full name (English)",
+    "role": "Role",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirmDelete": "Are you sure you want to delete this user?",
+    "resetMaster": "Reset master workbook",
+    "resetMasterConfirm": "This will replace the master file with a fresh copy of the template. Continue?",
+    "resetMasterDone": "Master workbook has been reset.",
+    "passwordHint": "Leave blank to keep the current password"
+  },
+  "help": {
+    "title": "Help & guide",
+    "subtitle": "Step-by-step instructions for using the system.",
+    "section1": {
+      "title": "Signing in",
+      "body": "Use the credentials provided by your administrator. Each account has a role: Administrator (full access), Operator (data entry), Viewer (read-only)."
+    },
+    "section2": {
+      "title": "Choosing a sector and uploading",
+      "body": "From the Upload page, pick the target sector and drag or select the daily sheet image (JPG, PNG, or WEBP). If no image is available, you may continue with manual entry."
+    },
+    "section3": {
+      "title": "OCR and review",
+      "body": "The system produces a draft of counts and amounts. It is ALWAYS a suggestion — you must verify every number, especially handwritten digits, before saving."
+    },
+    "section4": {
+      "title": "Saving to the master file",
+      "body": "Clicking Save writes the values into the selected sector's columns inside the master Excel workbook, preserving every original formula and style. Each save overwrites the previous values for that same sector."
+    },
+    "section5": {
+      "title": "Downloading the master file",
+      "body": "You can download the up-to-date master workbook from the top menu at any time. It's ready to print and forward to the relevant authority."
+    },
+    "section6": {
+      "title": "Security notes",
+      "body": "Change the default admin password right after the first login. Passwords are stored with bcrypt hashing. Never share your login with anyone."
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong. Please try again.",
+    "logoutConfirm": "Sign out?",
+    "none": "—",
+    "back": "Back",
+    "next": "Next",
+    "yes": "Yes",
+    "no": "No",
+    "notFound": "Page not found",
+    "goHome": "Go home"
+  }
+}
